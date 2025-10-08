@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neymar Restaurant - رستوران نیمار</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 50%, #FFD700 100%);
+            background-attachment: fixed;
+        }
+        
+        .luxury-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 20px 40px rgba(139, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .luxury-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(139, 0, 0, 0.4);
+            border-color: #FFD700;
+        }
+        
+        .gold-text {
+            background: linear-gradient(135deg, #FFD700, #D4AF37, #B8860B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, #FFD700, #D4AF37);
+            color: #8B0000;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+        }
+        
+        .nav-item {
+            position: relative;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: #000000 !important;
+        }
+        
+        .nav-item i {
+            color: #000000 !important;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #FFD700, #D4AF37);
+            color: #8B0000 !important;
+            font-weight: bold;
+        }
+        
+        .nav-item.active i {
+            color: #8B0000 !important;
+        }
+        
+        .food-image {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .food-card:hover .food-image {
+            transform: scale(1.1);
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(135deg, #FFD700, #D4AF37);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .order-type-btn {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .order-type-btn:hover {
+            border-color: #FFD700;
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .order-type-btn.selected {
+            border-color: #FFD700;
+            background: rgba(255, 215, 0, 0.2);
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, #FFD700, #D4AF37) !important;
+            color: #8B0000 !important;
+        }
+        
+        .bank-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .bank-melli {
+            background: linear-gradient(135deg, #007c3a, #00a651);
+        }
+        
+        .bank-mellat {
+            background: linear-gradient(135deg, #d40000, #ff0000);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800">
+    <!-- هدر -->
+    <header class="glass-effect fixed w-full z-50 shadow-2xl">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex flex-col lg:flex-row justify-between items-center space-y-4 lg:space-y-0">
+                <!-- لوگو و نام رستوران -->
+                <div class="flex items-center space-x-4">
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-red-600 rounded-full flex items-center justify-center shadow-2xl floating">
+                        <span class="text-white font-bold text-2xl">N</span>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold gold-text">Neymar Restaurant</h1>
+                        <p class="text-white text-sm">تجربه‌ای لاکچری از طعم‌های بی‌نظیر</p>
+                    </div>
+                </div>
+                
+                <!-- منوی ناوبری -->
+                <nav class="flex flex-wrap justify-center gap-2">
+                    <button onclick="showSection('home')" class="nav-item active">
+                        <i class="fas fa-home ml-2"></i>
+                        صفحه اصلی
+                    </button>
+                    <button onclick="showSection('menu')" class="nav-item">
+                        <i class="fas fa-utensils ml-2"></i>
+                        نمایش منو
+                    </button>
+                    <button onclick="showSection('location')" class="nav-item">
+                        <i class="fas fa-map-marker-alt ml-2"></i>
+                        لوکیشن ما
+                    </button>
+                    <button onclick="showSection('contact')" class="nav-item">
+                        <i class="fas fa-address-card ml-2"></i>
+                        آدرس ما
+                    </button>
+                    <button onclick="showSection('my-orders')" class="nav-item">
+                        <i class="fas fa-clipboard-list ml-2"></i>
+                        سفارش‌های من
+                    </button>
+                    <button onclick="showAdminLogin()" class="nav-item bg-yellow-500 font-bold">
+                        <i class="fas fa-lock ml-2"></i>
+                        ورود مدیر
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوای اصلی -->
+    <main class="pt-32 pb-20">
+        <!-- صفحه اصلی -->
+        <section id="home" class="min-h-screen px-6">
+            <div class="container mx-auto text-center">
+                <div class="luxury-card rounded-3xl p-12 max-w-4xl mx-auto">
+                    <h2 class="text-5xl font-bold gold-text mb-6">به رستوران نیمار خوش آمدید</h2>
+                    <p class="text-2xl text-gray-700 mb-8 leading-relaxed">
+                        مکانی برای لذت بردن از بهترین طعم‌ها در فضایی لاکچری و رویایی
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                        <div class="luxury-card rounded-2xl p-6">
+                            <i class="fas fa-crown text-4xl gold-text mb-4"></i>
+                            <h3 class="text-xl font-bold text-red-800 mb-2">کیفیت عالی</h3>
+                            <p class="text-gray-600">با بهترین مواد اولیه و شیف‌های حرفه‌ای</p>
+                        </div>
+                        <div class="luxury-card rounded-2xl p-6">
+                            <i class="fas fa-heart text-4xl gold-text mb-4"></i>
+                            <h3 class="text-xl font-bold text-red-800 mb-2">طعم بی‌نظیر</h3>
+                            <p class="text-gray-600">تجربه‌ای متفاوت از ترکیب طعم‌ها</p>
+                        </div>
+                        <div class="luxury-card rounded-2xl p-6">
+                            <i class="fas fa-star text-4xl gold-text mb-4"></i>
+                            <h3 class="text-xl font-bold text-red-800 mb-2">خدمات VIP</h3>
+                            <p class="text-gray-600">مهمان‌نوازی در سطح استانداردهای جهانی</p>
+                        </div>
+                    </div>
+                    <button onclick="showSection('menu')" class="btn-gold px-12 py-4 rounded-full text-xl font-bold shadow-2xl">
+                        <i class="fas fa-utensils ml-2"></i>
+                        مشاهده منوی کامل
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- منو -->
+        <section id="menu" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto">
+                <h2 class="section-title gold-text">منوی رستوران نیمار</h2>
+                
+                <!-- فیلتر دسته‌ها -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button onclick="filterFoods('all')" class="filter-btn active bg-gradient-to-r from-yellow-400 to-red-500 text-white px-6 py-3 rounded-full font-bold shadow-lg">
+                        همه موارد
+                    </button>
+                    <button onclick="filterFoods('main')" class="filter-btn bg-white text-red-700 px-6 py-3 rounded-full font-bold shadow-lg">
+                        غذای اصلی
+                    </button>
+                    <button onclick="filterFoods('appetizer')" class="filter-btn bg-white text-red-700 px-6 py-3 rounded-full font-bold shadow-lg">
+                        پیش غذا
+                    </button>
+                    <button onclick="filterFoods('dessert')" class="filter-btn bg-white text-red-700 px-6 py-3 rounded-full font-bold shadow-lg">
+                        دسر
+                    </button>
+                    <button onclick="filterFoods('drink')" class="filter-btn bg-white text-red-700 px-6 py-3 rounded-full font-bold shadow-lg">
+                        نوشیدنی
+                    </button>
+                </div>
+
+                <!-- لیست غذاها -->
+                <div id="food-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- غذاها اینجا لود می‌شوند -->
+                </div>
+            </div>
+
+            <!-- سبد خرید -->
+            <div id="cart" class="fixed bottom-6 left-6 luxury-card rounded-2xl p-6 shadow-2xl hidden">
+                <div class="flex items-center space-x-3 mb-4">
+                    <i class="fas fa-shopping-cart text-2xl gold-text"></i>
+                    <h3 class="text-xl font-bold text-red-800">سبد خرید شما</h3>
+                </div>
+                <div id="cart-items" class="max-h-40 overflow-y-auto mb-4"></div>
+                <div class="flex justify-between items-center font-bold mb-4">
+                    <span>جمع کل:</span>
+                    <span class="text-red-800" id="cart-total">۰ تومان</span>
+                </div>
+                <button onclick="showCheckout()" class="btn-gold w-full py-3 rounded-xl font-bold">
+                    <i class="fas fa-credit-card ml-2"></i>
+                    تکمیل سفارش
+                </button>
+            </div>
+        </section>
+
+        <!-- لوکیشن -->
+        <section id="location" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto">
+                <h2 class="section-title gold-text">لوکیشن ما</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="luxury-card rounded-3xl p-8">
+                        <h3 class="text-3xl font-bold text-red-800 mb-6 text-center">دسترسی آسان</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-red-500 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">آدرس دقیق</h4>
+                                    <p class="text-gray-600" id="restaurant-address">تهران، خیابان ولیعصر، پلاک ۱۲۳۴</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-red-500 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-subway text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">دسترسی مترو</h4>
+                                    <p class="text-gray-600">ایستگاه مترو ولیعصر - ۵ دقیقه پیاده‌روی</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-red-500 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-car text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">پارکینگ</h4>
+                                    <p class="text-gray-600">پارکینگ اختصاصی رایگان برای مهمانان</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="luxury-card rounded-3xl p-6">
+                        <div class="bg-gray-200 rounded-2xl h-96 flex items-center justify-center">
+                            <i class="fas fa-map text-6xl text-gray-400"></i>
+                        </div>
+                        <button onclick="openInMaps()" class="btn-gold w-full mt-4 py-3 rounded-xl font-bold">
+                            <i class="fas fa-directions ml-2"></i>
+                            مسیریابی در نقشه
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- آدرس و تماس -->
+        <section id="contact" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto">
+                <h2 class="section-title gold-text">آدرس و تماس با ما</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="luxury-card rounded-3xl p-8">
+                        <h3 class="text-3xl font-bold text-red-800 mb-6 text-center">اطلاعات تماس</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4 p-4 bg-gradient-to-r from-yellow-50 to-red-50 rounded-2xl">
+                                <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-phone-alt text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">تلفن رزرو</h4>
+                                    <p class="text-gray-600 text-xl">۰۲۱-۱۲۳۴۵۶۷۸</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 p-4 bg-gradient-to-r from-yellow-50 to-red-50 rounded-2xl">
+                                <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-clock text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">ساعات کاری</h4>
+                                    <p class="text-gray-600">هر روز از ۱۲ ظهر تا ۱۲ شب</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 p-4 bg-gradient-to-r from-yellow-50 to-red-50 rounded-2xl">
+                                <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800">ایمیل</h4>
+                                    <p class="text-gray-600">info@neymar-restaurant.ir</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="luxury-card rounded-3xl p-8">
+                        <h3 class="text-3xl font-bold text-red-800 mb-6 text-center">آدرس رستوران</h3>
+                        <div class="bg-gradient-to-br from-yellow-400 to-red-500 p-1 rounded-2xl">
+                            <div class="bg-white rounded-xl p-6 h-full">
+                                <p class="text-lg text-gray-700 leading-8 text-center" id="contact-address">
+                                    تهران، خیابان ولیعصر، نرسیده به میدان ولیعصر، پلاک ۱۲۳۴، طبقه دوم
+                                </p>
+                                <div class="mt-6 text-center">
+                                    <button onclick="openInMaps()" class="btn-gold px-8 py-3 rounded-full font-bold">
+                                        <i class="fas fa-directions ml-2"></i>
+                                        مسیریابی با GPS
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- سفارش‌های من -->
+        <section id="my-orders" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto">
+                <h2 class="section-title gold-text">سفارش‌های من</h2>
+                <div id="orders-list" class="max-w-4xl mx-auto space-y-6">
+                    <!-- سفارش‌ها اینجا نمایش داده می‌شوند -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ورود مدیر -->
+        <section id="admin-login" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto max-w-md">
+                <div class="luxury-card rounded-3xl p-8 text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-yellow-400 to-red-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-lock text-white text-2xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold gold-text mb-6">ورود به پنل مدیریت</h2>
+                    <div class="space-y-4 mb-6">
+                        <button onclick="showSuperAdminLogin()" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-xl font-bold">
+                            مدیر کل (کد: T-800-T)
+                        </button>
+                        <button onclick="showManagerLogin()" class="w-full bg-gradient-to-r from-yellow-400 to-red-500 text-white py-3 rounded-xl font-bold">
+                            مدیر رستوران
+                        </button>
+                    </div>
+                    <button onclick="showSection('home')" class="text-gray-600 hover:text-gray-800 transition">
+                        بازگشت به صفحه اصلی
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ورود مدیر کل -->
+        <section id="super-admin-login" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto max-w-md">
+                <div class="luxury-card rounded-3xl p-8 text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-crown text-white text-2xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold gold-text mb-6">ورود مدیر کل</h2>
+                    <p class="text-gray-600 mb-4">فقط یکبار با کد زیر می‌توانید مدیر کل شوید</p>
+                    <input type="password" id="super-admin-code" placeholder="کد T-800-T را وارد کنید" class="w-full p-4 rounded-2xl border-2 border-blue-300 bg-white text-gray-800 text-center text-xl font-bold mb-6 focus:outline-none focus:border-blue-500">
+                    <button onclick="setupSuperAdmin()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white w-full py-4 rounded-2xl text-xl font-bold shadow-2xl mb-4">
+                        ثبت به عنوان مدیر کل
+                    </button>
+                    <button onclick="showAdminLogin()" class="text-gray-600 hover:text-gray-800 transition">
+                        بازگشت
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ورود مدیر رستوران -->
+        <section id="manager-login" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto max-w-md">
+                <div class="luxury-card rounded-3xl p-8 text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-yellow-400 to-red-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-user-tie text-white text-2xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold gold-text mb-6">ورود مدیر رستوران</h2>
+                    
+                    <div id="manager-login-form">
+                        <input type="text" id="manager-username" placeholder="نام کاربری" class="w-full p-4 rounded-2xl border-2 border-yellow-300 bg-white text-gray-800 text-center text-xl font-bold mb-4 focus:outline-none focus:border-yellow-500">
+                        <input type="password" id="manager-password" placeholder="رمز عبور" class="w-full p-4 rounded-2xl border-2 border-yellow-300 bg-white text-gray-800 text-center text-xl font-bold mb-6 focus:outline-none focus:border-yellow-500">
+                        <button onclick="managerLogin()" class="btn-gold w-full py-4 rounded-2xl text-xl font-bold shadow-2xl mb-4">
+                            <i class="fas fa-sign-in-alt ml-2"></i>
+                            ورود
+                        </button>
+                        <button onclick="showManagerRegister()" class="text-blue-600 hover:text-blue-800 transition mb-4">
+                            ثبت نام مدیر جدید
+                        </button>
+                    </div>
+
+                    <div id="manager-register-form" class="hidden">
+                        <p class="text-gray-600 mb-4">برای ثبت نام، از مدیر کل درخواست کد کنید</p>
+                        <input type="text" id="new-manager-username" placeholder="نام کاربری جدید" class="w-full p-4 rounded-2xl border-2 border-yellow-300 bg-white text-gray-800 text-center text-xl font-bold mb-4">
+                        <input type="password" id="new-manager-password" placeholder="رمز عبور جدید" class="w-full p-4 rounded-2xl border-2 border-yellow-300 bg-white text-gray-800 text-center text-xl font-bold mb-4">
+                        <input type="text" id="manager-verification-code" placeholder="کد ۵ رقمی از مدیر کل" class="w-full p-4 rounded-2xl border-2 border-yellow-300 bg-white text-gray-800 text-center text-xl font-bold mb-6">
+                        <button onclick="registerManager()" class="btn-gold w-full py-4 rounded-2xl text-xl font-bold shadow-2xl mb-4">
+                            ثبت نام مدیر
+                        </button>
+                        <button onclick="showManagerLoginForm()" class="text-gray-600 hover:text-gray-800 transition">
+                            بازگشت به ورود
+                        </button>
+                    </div>
+
+                    <button onclick="showAdminLogin()" class="text-gray-600 hover:text-gray-800 transition mt-4">
+                        بازگشت
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- پنل مدیر رستوران -->
+        <section id="manager-panel" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="section-title gold-text mb-0">پنل مدیر رستوران</h2>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-white bg-green-600 px-3 py-1 rounded-full" id="manager-welcome">خوش آمدید مدیر</span>
+                        <button onclick="logoutManager()" class="btn-gold px-6 py-3 rounded-xl font-bold">
+                            <i class="fas fa-sign-out-alt ml-2"></i>
+                            خروج
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+                    <!-- مدیریت منو -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-plus-circle ml-2"></i>
+                            مدیریت منو
+                        </h3>
+                        <div class="space-y-4">
+                            <input type="text" id="food-name" placeholder="نام غذا" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white">
+                            <textarea id="food-desc" placeholder="توضیحات غذا" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white h-24"></textarea>
+                            <input type="number" id="food-price" placeholder="قیمت (تومان)" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white">
+                            <select id="food-category" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white">
+                                <option value="main">غذای اصلی</option>
+                                <option value="appetizer">پیش غذا</option>
+                                <option value="dessert">دسر</option>
+                                <option value="drink">نوشیدنی</option>
+                            </select>
+                            <button onclick="addFood()" class="btn-gold w-full py-3 rounded-xl font-bold">
+                                <i class="fas fa-plus ml-2"></i>
+                                افزودن به منو
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- مدیریت سفارش‌ها -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-clipboard-list ml-2"></i>
+                            سفارش‌های در انتظار
+                        </h3>
+                        <div id="pending-orders" class="space-y-4 max-h-96 overflow-y-auto">
+                            <!-- سفارش‌های pending اینجا نمایش داده می‌شوند -->
+                        </div>
+                    </div>
+
+                    <!-- تنظیمات رستوران -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-map-marker-alt ml-2"></i>
+                            تنظیمات آدرس و لوکیشن
+                        </h3>
+                        <div class="space-y-4">
+                            <textarea id="restaurant-address-input" placeholder="آدرس کامل رستوران" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white h-24">تهران، خیابان ولیعصر، پلاک ۱۲۳۴</textarea>
+                            <input type="text" id="restaurant-lat" placeholder="عرض جغرافیایی" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white" value="35.7219">
+                            <input type="text" id="restaurant-lng" placeholder="طول جغرافیایی" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white" value="51.3347">
+                            <button onclick="saveRestaurantLocation()" class="btn-gold w-full py-3 rounded-xl font-bold">
+                                <i class="fas fa-save ml-2"></i>
+                                ذخیره موقعیت
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- صورتحساب -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-chart-bar ml-2"></i>
+                            صورتحساب و آمار
+                        </h3>
+                        <div class="space-y-4 text-center">
+                            <div class="bg-gradient-to-r from-yellow-400 to-red-500 p-1 rounded-2xl">
+                                <div class="bg-white rounded-xl p-4">
+                                    <h4 class="font-bold text-gray-800">درآمد امروز</h4>
+                                    <p class="text-2xl font-bold gold-text" id="today-income">۰ تومان</p>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-yellow-400 to-red-500 p-1 rounded-2xl">
+                                <div class="bg-white rounded-xl p-4">
+                                    <h4 class="font-bold text-gray-800">سفارشات امروز</h4>
+                                    <p class="text-2xl font-bold gold-text" id="today-orders">۰</p>
+                                </div>
+                            </div>
+                            <button onclick="showFinancialReport()" class="btn-gold w-full py-3 rounded-xl font-bold">
+                                <i class="fas fa-file-invoice ml-2"></i>
+                                مشاهده گزارش کامل
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- پشتیبانی -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-headset ml-2"></i>
+                            پنل پشتیبانی
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="bg-gradient-to-r from-yellow-50 to-red-50 rounded-xl p-4 text-center">
+                                <i class="fas fa-users text-3xl gold-text mb-2"></i>
+                                <h4 class="font-bold text-red-800">مشتریان امروز</h4>
+                                <p class="text-2xl font-bold gold-text" id="today-customers">0</p>
+                            </div>
+                            <button onclick="showSupportMessages()" class="btn-gold w-full py-3 rounded-xl font-bold">
+                                <i class="fas fa-envelope ml-2"></i>
+                                مشاهده پیام‌ها
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- تنظیمات پرداخت -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-credit-card ml-2"></i>
+                            تنظیمات درگاه پرداخت
+                        </h3>
+                        <div class="space-y-4">
+                            <select id="bank-select" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white">
+                                <option value="melli">بانک ملی</option>
+                                <option value="mellat">بانک ملت</option>
+                            </select>
+                            <input type="text" id="bank-card-number" placeholder="شماره کارت" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white" value="6037-9972-1234-5678">
+                            <input type="text" id="shaba-number" placeholder="شماره شبا" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white" value="IR123456789012345678901234">
+                            <button onclick="savePaymentSettings()" class="btn-gold w-full py-3 rounded-xl font-bold">
+                                ذخیره تنظیمات پرداخت
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- پنل مدیر کل -->
+        <section id="super-admin-panel" class="min-h-screen px-6 hidden">
+            <div class="container mx-auto">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="section-title gold-text mb-0">پنل مدیر کل</h2>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-white bg-purple-600 px-3 py-1 rounded-full">مدیر کل سیستم</span>
+                        <button onclick="logoutSuperAdmin()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-xl font-bold">
+                            <i class="fas fa-sign-out-alt ml-2"></i>
+                            خروج
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+                    <!-- مدیریت مدیران رستوران -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-user-plus ml-2"></i>
+                            مدیریت مدیران
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="bg-gradient-to-r from-green-50 to-blue-50 rounded-xl p-4 text-center">
+                                <h4 class="font-bold text-gray-800">کد فعال‌سازی مدیران</h4>
+                                <p class="text-3xl font-bold gold-text" id="manager-activation-code">12345</p>
+                                <p class="text-sm text-gray-600 mt-2">این کد ۵ رقمی را به مدیر جدید بدهید</p>
+                            </div>
+                            <div id="managers-list" class="space-y-2 max-h-40 overflow-y-auto">
+                                <!-- لیست مدیران -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- صورتحساب کلی -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-chart-line ml-2"></i>
+                            صورتحساب کلی
+                        </h3>
+                        <div class="space-y-4 text-center">
+                            <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-1 rounded-2xl">
+                                <div class="bg-white rounded-xl p-4">
+                                    <h4 class="font-bold text-gray-800">کل درآمد</h4>
+                                    <p class="text-2xl font-bold gold-text" id="total-income">۰ تومان</p>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-1 rounded-2xl">
+                                <div class="bg-white rounded-xl p-4">
+                                    <h4 class="font-bold text-gray-800">تعداد مدیران</h4>
+                                    <p class="text-2xl font-bold gold-text" id="managers-count">۰</p>
+                                </div>
+                            </div>
+                            <button onclick="showFullReport()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white w-full py-3 rounded-xl font-bold">
+                                گزارش کامل مالی
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- مدیریت منو -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-utensils ml-2"></i>
+                            مدیریت منو
+                        </h3>
+                        <div class="space-y-4">
+                            <button onclick="showAllFoods()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white w-full py-3 rounded-xl font-bold">
+                                مشاهده تمام غذاها
+                            </button>
+                            <button onclick="editFoodPrices()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white w-full py-3 rounded-xl font-bold">
+                                تغییر قیمت غذاها
+                            </button>
+                            <button onclick="deleteFood()" class="bg-gradient-to-r from-red-500 to-pink-600 text-white w-full py-3 rounded-xl font-bold">
+                                حذف غذا
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- تنظیمات پرداخت -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-credit-card ml-2"></i>
+                            تنظیمات درگاه پرداخت
+                        </h3>
+                        <div class="space-y-4">
+                            <select id="super-bank-select" class="w-full p-3 rounded-xl border-2 border-blue-300 bg-white">
+                                <option value="melli">بانک ملی</option>
+                                <option value="mellat">بانک ملت</option>
+                            </select>
+                            <input type="text" id="super-bank-card-number" placeholder="شماره کارت" class="w-full p-3 rounded-xl border-2 border-blue-300 bg-white" value="6037-9972-1234-5678">
+                            <input type="text" id="super-shaba-number" placeholder="شماره شبا" class="w-full p-3 rounded-xl border-2 border-blue-300 bg-white" value="IR123456789012345678901234">
+                            <button onclick="saveSuperPaymentSettings()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white w-full py-3 rounded-xl font-bold">
+                                ذخیره تنظیمات پرداخت
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- نظارت بر مدیران -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-eye ml-2"></i>
+                            نظارت بر مدیران
+                        </h3>
+                        <div class="space-y-4">
+                            <div id="managers-activity" class="space-y-2 max-h-40 overflow-y-auto">
+                                <!-- فعالیت مدیران -->
+                            </div>
+                            <button onclick="refreshActivities()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white w-full py-3 rounded-xl font-bold">
+                                بروزرسانی فعالیت‌ها
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- پشتیبانی -->
+                    <div class="luxury-card rounded-3xl p-6">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">
+                            <i class="fas fa-headset ml-2"></i>
+                            پشتیبانی
+                        </h3>
+                        <div class="space-y-4 text-center">
+                            <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-1 rounded-2xl">
+                                <div class="bg-white rounded-xl p-4">
+                                    <h4 class="font-bold text-gray-800">پیام‌های جدید</h4>
+                                    <p class="text-2xl font-bold gold-text">۱۲</p>
+                                </div>
+                            </div>
+                            <button onclick="showAllMessages()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white w-full py-3 rounded-xl font-bold">
+                                مشاهده تمام پیام‌ها
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer class="glass-effect text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-red-600 rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold">N</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold">Neymar Restaurant</h3>
+                        <p class="text-sm">تجربه‌ای لاکچری از طعم‌های بی‌نظیر</p>
+                    </div>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-2xl text-white hover:text-yellow-300 transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-2xl text-white hover:text-yellow-300 transition">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="text-2xl text-white hover:text-yellow-300 transition">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            <hr class="my-6 border-yellow-300 opacity-30">
+            <p class="text-sm">© 2024 Neymar Restaurant. تمامی حقوق محفوظ است.</p>
+        </div>
+    </footer>
+
+    <script>
+        // داده‌های نمونه
+        let foods = [
+            {
+                id: 1,
+                name: "استیک آنتریکوت ویژه",
+                description: "استیک گوشت آنتریکوت با سس مخصوص و سبزیجات تازه",
+                price: 320000,
+                category: "main",
+                image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400"
+            },
+            {
+                id: 2,
+                name: "سالاد سزار لاکچری",
+                description: "سالاد سزار با سس مخصوص، crouton و پنیر پارمزان",
+                price: 120000,
+                category: "appetizer",
+                image: "https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400"
+            },
+            {
+                id: 3,
+                name: "تیرا میسو ایتالیایی",
+                description: "دسر ایتالیایی با قهوه اسپرسو و mascarpone",
+                price: 85000,
+                category: "dessert",
+                image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400"
+            }
+        ];
+
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let managers = JSON.parse(localStorage.getItem('managers')) || [];
+        let superAdmin = JSON.parse(localStorage.getItem('superAdmin')) || null;
+        let currentManager = JSON.parse(localStorage.getItem('currentManager')) || null;
+        let restaurantLocation = JSON.parse(localStorage.getItem('restaurantLocation')) || {
+            address: "تهران، خیابان ولیعصر، پلاک ۱۲۳۴",
+            lat: "35.7219",
+            lng: "51.3347"
+        };
+        let paymentSettings = JSON.parse(localStorage.getItem('paymentSettings')) || {
+            bank: "melli",
+            cardNumber: "6037-9972-1234-5678",
+            shaba: "IR123456789012345678901234"
+        };
+
+        // مدیریت نمایش بخش‌ها
+        function showSection(sectionId) {
+            document.querySelectorAll('main > section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+            
+            // به‌روزرسانی منوی ناوبری
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active', 'bg-gradient-to-r', 'from-yellow-400', 'to-red-500');
+            });
+            
+            const activeNavItem = document.querySelector(`[onclick="showSection('${sectionId}')"]`);
+            if (activeNavItem && sectionId !== 'admin-login' && sectionId !== 'manager-login' && 
+                sectionId !== 'super-admin-login' && sectionId !== 'manager-panel' && sectionId !== 'super-admin-panel') {
+                activeNavItem.classList.add('active', 'bg-gradient-to-r', 'from-yellow-400', 'to-red-500');
+            }
+            
+            // بارگذاری محتوای مربوطه
+            switch(sectionId) {
+                case 'menu':
+                    loadFoods();
+                    updateCart();
+                    break;
+                case 'my-orders':
+                    loadMyOrders();
+                    break;
+                case 'location':
+                case 'contact':
+                    loadRestaurantLocation();
+                    break;
+                case 'manager-panel':
+                    loadManagerPanel();
+                    break;
+                case 'super-admin-panel':
+                    loadSuperAdminPanel();
+                    break;
+            }
+        }
+
+        function showAdminLogin() {
+            // اگر مدیر کل وجود دارد، مستقیماً به پنل‌ها هدایت کن
+            if (superAdmin) {
+                showSection('super-admin-panel');
+            } else if (currentManager) {
+                showSection('manager-panel');
+            } else {
+                showSection('admin-login');
+            }
+        }
+
+        function showManagerLogin() {
+            showSection('manager-login');
+        }
+
+        function showSuperAdminLogin() {
+            showSection('super-admin-login');
+        }
+
+        function showManagerRegister() {
+            document.getElementById('manager-login-form').classList.add('hidden');
+            document.getElementById('manager-register-form').classList.remove('hidden');
+        }
+
+        function showManagerLoginForm() {
+            document.getElementById('manager-register-form').classList.add('hidden');
+            document.getElementById('manager-login-form').classList.remove('hidden');
+        }
+
+        // ثبت مدیر کل
+        function setupSuperAdmin() {
+            const code = document.getElementById('super-admin-code').value;
+            
+            if (code === 'T-800-T') {
+                if (!superAdmin) {
+                    superAdmin = {
+                        id: 1,
+                        username: 'superadmin',
+                        createdAt: new Date().toLocaleString('fa-IR')
+                    };
+                    localStorage.setItem('superAdmin', JSON.stringify(superAdmin));
+                    showToast('✅ شما با موفقیت مدیر کل سیستم شدید', 'success');
+                    showSection('super-admin-panel');
+                } else {
+                    showToast('❌ مدیر کل از قبل وجود دارد', 'error');
+                }
+            } else {
+                showToast('❌ کد معتبر نیست', 'error');
+            }
+        }
+
+        // ثبت نام مدیر جدید
+        function registerManager() {
+            const username = document.getElementById('new-manager-username').value;
+            const password = document.getElementById('new-manager-password').value;
+            const code = document.getElementById('manager-verification-code').value;
+            
+            if (!username || !password || !code) {
+                showToast('❌ لطفا تمام فیلدها را پر کنید', 'error');
+                return;
+            }
+            
+            if (code !== '12345') {
+                showToast('❌ کد تأیید معتبر نیست', 'error');
+                return;
+            }
+            
+            // بررسی وجود مدیر با همین نام کاربری
+            const existingManager = managers.find(m => m.username === username);
+            if (existingManager) {
+                showToast('❌ این نام کاربری قبلاً ثبت شده است', 'error');
+                return;
+            }
+            
+            const newManager = {
+                id: Date.now(),
+                username: username,
+                password: password,
+                createdAt: new Date().toLocaleString('fa-IR'),
+                active: true
+            };
+            
+            managers.push(newManager);
+            localStorage.setItem('managers', JSON.stringify(managers));
+            
+            showToast('✅ مدیر جدید با موفقیت ثبت شد', 'success');
+            showManagerLoginForm();
+        }
+
+        // ورود مدیر رستوران
+        function managerLogin() {
+            const username = document.getElementById('manager-username').value;
+            const password = document.getElementById('manager-password').value;
+            
+            const manager = managers.find(m => m.username === username && m.password === password && m.active);
+            
+            if (manager) {
+                currentManager = manager;
+                localStorage.setItem('currentManager', JSON.stringify(currentManager));
+                showSection('manager-panel');
+                showToast(`✅ خوش آمدید ${manager.username}`, 'success');
+            } else {
+                showToast('❌ نام کاربری یا رمز عبور اشتباه است', 'error');
+            }
+        }
+
+        // بارگذاری غذاها
+        function loadFoods() {
+            const foodList = document.getElementById('food-list');
+            if (!foodList) return;
+            
+            foodList.innerHTML = foods.map(food => `
+                <div class="food-card luxury-card rounded-2xl overflow-hidden" data-category="${food.category}">
+                    <div class="overflow-hidden">
+                        <img src="${food.image}" alt="${food.name}" class="food-image w-full">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold text-red-800">${food.name}</h3>
+                            <span class="bg-gradient-to-r from-yellow-400 to-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                ${food.price.toLocaleString()} تومان
+                            </span>
+                        </div>
+                        <p class="text-gray-600 mb-4 leading-relaxed">${food.description}</p>
+                        <button onclick="selectFood(${food.id})" class="btn-gold w-full py-3 rounded-xl font-bold transition-all duration-300 hover:scale-105">
+                            <i class="fas fa-plus ml-2"></i>
+                            انتخاب غذا
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectFood(foodId) {
+            const food = foods.find(f => f.id === foodId);
+            if (!food) return;
+            
+            const orderTypeHTML = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <div class="luxury-card rounded-3xl p-8 max-w-md w-full">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">نوع سفارش</h3>
+                        <p class="text-center mb-4">${food.name}</p>
+                        
+                        <div class="space-y-4">
+                            <div class="order-type-btn" onclick="addPersonalOrder(${food.id})">
+                                <i class="fas fa-user text-2xl gold-text mb-2"></i>
+                                <h4 class="font-bold text-red-800">سفارش شخصی</h4>
+                                <p class="text-gray-600 text-sm">برای مصرف شخصی</p>
+                            </div>
+                            
+                            <div class="order-type-btn" onclick="showCompanyForm(${food.id})">
+                                <i class="fas fa-building text-2xl gold-text mb-2"></i>
+                                <h4 class="font-bold text-red-800">سفارش شرکتی</h4>
+                                <p class="text-gray-600 text-sm">برای شرکت یا سازمان</p>
+                            </div>
+                        </div>
+                        
+                        <button onclick="closeModal()" class="w-full mt-6 py-3 rounded-xl border-2 border-red-600 text-red-600 font-bold hover:bg-red-600 hover:text-white transition">
+                            انصراف
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', orderTypeHTML);
+        }
+
+        function addPersonalOrder(foodId) {
+            const food = foods.find(f => f.id === foodId);
+            const existingItem = cart.find(item => item.id === foodId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({...food, quantity: 1, type: 'personal'});
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+            closeModal();
+            showToast('✅ غذا به سبد خرید اضافه شد (سفارش شخصی)', 'success');
+        }
+
+        function showCompanyForm(foodId) {
+            const food = foods.find(f => f.id === foodId);
+            
+            const companyFormHTML = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <div class="luxury-card rounded-3xl p-8 max-w-md w-full">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">اطلاعات شرکت</h3>
+                        <p class="text-center mb-4">${food.name}</p>
+                        
+                        <div class="space-y-4">
+                            <input type="text" id="company-name" placeholder="نام شرکت" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white">
+                            <input type="text" id="manager-phone" placeholder="شماره مدیر شرکت" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white">
+                            <input type="text" id="company-code" placeholder="کد شرکت (اختیاری)" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white">
+                        </div>
+                        
+                        <div class="flex space-x-4 mt-6">
+                            <button onclick="addCompanyOrder(${foodId})" class="flex-1 btn-gold py-3 rounded-xl font-bold">
+                                تایید و افزودن
+                            </button>
+                            <button onclick="closeModal()" class="flex-1 py-3 rounded-xl border-2 border-red-600 text-red-600 font-bold hover:bg-red-600 hover:text-white transition">
+                                انصراف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', companyFormHTML);
+        }
+
+        function addCompanyOrder(foodId) {
+            const food = foods.find(f => f.id === foodId);
+            const companyName = document.getElementById('company-name').value;
+            const managerPhone = document.getElementById('manager-phone').value;
+            const companyCode = document.getElementById('company-code').value;
+            
+            if (!companyName || !managerPhone) {
+                showToast('❌ لطفا اطلاعات شرکت را کامل کنید', 'error');
+                return;
+            }
+            
+            const order = {
+                id: Date.now(),
+                items: [{...food, quantity: 1}],
+                total: food.price,
+                type: 'company',
+                companyName: companyName,
+                managerPhone: managerPhone,
+                companyCode: companyCode,
+                status: 'pending_company_approval',
+                createdAt: new Date().toLocaleString('fa-IR'),
+                needsManagerApproval: true
+            };
+            
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            closeModal();
+            showToast('✅ سفارش شرکتی ثبت شد و در انتظار تایید مدیر شرکت است', 'success');
+        }
+
+        function updateCart() {
+            const cartElement = document.getElementById('cart');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (!cartElement || !cartItems || !cartTotal) return;
+            
+            if (cart.length > 0) {
+                cartElement.classList.remove('hidden');
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex justify-between items-center mb-3 p-3 bg-gradient-to-r from-yellow-50 to-red-50 rounded-xl">
+                        <div class="flex-1">
+                            <div class="font-bold text-red-800 text-sm">${item.name}</div>
+                            <div class="text-gray-600 text-xs">${item.price.toLocaleString()} تومان</div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="changeQuantity(${item.id}, -1)" class="w-8 h-8 bg-red-600 text-white rounded-full flex items-center justify-center hover:bg-red-700 transition">-</button>
+                            <span class="font-bold text-gray-800 min-w-8 text-center">${item.quantity}</span>
+                            <button onclick="changeQuantity(${item.id}, 1)" class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center hover:bg-green-700 transition">+</button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                cartTotal.textContent = total.toLocaleString() + ' تومان';
+            } else {
+                cartElement.classList.add('hidden');
+            }
+        }
+
+        function changeQuantity(foodId, change) {
+            const item = cart.find(item => item.id === foodId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(item => item.id !== foodId);
+                }
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCart();
+            }
+        }
+
+        function showCheckout() {
+            if (cart.length === 0) {
+                showToast('❌ سبد خرید شما خالی است', 'error');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const deposit = total * 0.3;
+            
+            const checkoutHTML = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <div class="luxury-card rounded-3xl p-8 max-w-md w-full">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">تکمیل سفارش</h3>
+                        
+                        <!-- انتخاب میز و زمان -->
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <label class="block text-right text-gray-700 mb-2">انتخاب میز:</label>
+                                <select id="table-number" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white">
+                                    <option value="1">میز ۱</option>
+                                    <option value="2">میز ۲</option>
+                                    <option value="3">میز ۳</option>
+                                    <option value="4">میز ۴</option>
+                                    <option value="5">میز ۵</option>
+                                    <option value="6">میز VIP ۱</option>
+                                    <option value="7">میز VIP ۲</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-right text-gray-700 mb-2">زمان دریافت:</label>
+                                <input type="datetime-local" id="delivery-time" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white">
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div class="flex justify-between items-center p-3 bg-gradient-to-r from-yellow-50 to-red-50 rounded-xl">
+                                <span>مبلغ کل سفارش</span>
+                                <span class="font-bold">${total.toLocaleString()} تومان</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gradient-to-r from-green-50 to-blue-50 rounded-xl">
+                                <span>پیش پرداخت (30%)</span>
+                                <span class="font-bold text-green-600">${deposit.toLocaleString()} تومان</span>
+                            </div>
+                        </div>
+                        
+                        <!-- انتخاب درگاه پرداخت -->
+                        <div class="mb-6">
+                            <h4 class="font-bold text-gray-800 mb-3">انتخاب درگاه پرداخت:</h4>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="payment-gateway border-2 border-gray-300 rounded-xl p-3 text-center cursor-pointer hover:border-yellow-400" onclick="selectGateway('melli')">
+                                    <div class="bank-logo bank-melli mx-auto mb-2">ملی</div>
+                                    <span class="text-sm">بانک ملی</span>
+                                </div>
+                                <div class="payment-gateway border-2 border-gray-300 rounded-xl p-3 text-center cursor-pointer hover:border-yellow-400" onclick="selectGateway('mellat')">
+                                    <div class="bank-logo bank-mellat mx-auto mb-2">ملت</div>
+                                    <span class="text-sm">بانک ملت</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <button onclick="processPayment(${deposit})" class="btn-gold w-full py-4 rounded-xl text-lg font-bold">
+                                <i class="fas fa-credit-card ml-2"></i>
+                                پرداخت 30% از طریق درگاه بانک
+                            </button>
+                            <button onclick="closeModal()" class="w-full py-4 rounded-xl border-2 border-red-600 text-red-600 font-bold hover:bg-red-600 hover:text-white transition">
+                                انصراف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', checkoutHTML);
+            
+            // تنظیم زمان پیش‌فرض (۲ ساعت بعد)
+            const now = new Date();
+            now.setHours(now.getHours() + 2);
+            document.getElementById('delivery-time').value = now.toISOString().slice(0, 16);
+        }
+
+        let selectedGateway = 'melli';
+
+        function selectGateway(gateway) {
+            selectedGateway = gateway;
+            document.querySelectorAll('.payment-gateway').forEach(el => {
+                el.classList.remove('border-yellow-400', 'bg-yellow-50');
+            });
+            event.target.closest('.payment-gateway').classList.add('border-yellow-400', 'bg-yellow-50');
+        }
+
+        function processPayment(amount) {
+            const tableNumber = document.getElementById('table-number').value;
+            const deliveryTime = document.getElementById('delivery-time').value;
+            
+            if (!tableNumber || !deliveryTime) {
+                showToast('❌ لطفا میز و زمان را انتخاب کنید', 'error');
+                return;
+            }
+            
+            showToast(`🔐 در حال اتصال به درگاه ${selectedGateway === 'melli' ? 'بانک ملی' : 'بانک ملت'}...`, 'info');
+            
+            // شبیه‌سازی درگاه پرداخت واقعی
+            const paymentModal = `
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <div class="luxury-card rounded-3xl p-8 max-w-md w-full">
+                        <h3 class="text-2xl font-bold text-red-800 mb-6 text-center">درگاه پرداخت</h3>
+                        
+                        <div class="text-center mb-6">
+                            <div class="bank-logo ${selectedGateway === 'melli' ? 'bank-melli' : 'bank-mellat'} mx-auto mb-4 text-2xl">
+                                ${selectedGateway === 'melli' ? 'ملی' : 'ملت'}
+                            </div>
+                            <p class="text-gray-600">مبلغ: ${amount.toLocaleString()} تومان</p>
+                        </div>
+                        
+                        <div class="space-y-4 mb-6">
+                            <input type="text" placeholder="شماره کارت" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white" value="6037-9972-1234-5678">
+                            <input type="text" placeholder="CVV2" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white" value="123">
+                            <input type="text" placeholder="کد یکبار مصرف" class="w-full p-3 rounded-xl border-2 border-yellow-300 bg-white" value="12345">
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <button onclick="completePayment(${amount}, '${tableNumber}', '${deliveryTime}')" class="btn-gold w-full py-4 rounded-xl text-lg font-bold">
+                                پرداخت
+                            </button>
+                            <button onclick="closeModal()" class="w-full py-4 rounded-xl border-2 border-red-600 text-red-600 font-bold hover:bg-red-600 hover:text-white transition">
+                                انصراف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            closeModal();
+            setTimeout(() => {
+                document.body.insertAdjacentHTML('beforeend', paymentModal);
+            }, 1000);
+        }
+
+        function completePayment(amount, tableNumber, deliveryTime) {
+            showToast('✅ پرداخت با موفقیت انجام شد', 'success');
+            
+            const order = {
+                id: Date.now(),
+                items: [...cart],
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                deposit: amount,
+                depositPaid: true,
+                status: 'pending_manager_approval',
+                type: 'personal',
+                tableNumber: tableNumber,
+                deliveryTime: deliveryTime,
+                createdAt: new Date().toLocaleString('fa-IR')
+            };
+            
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+            
+            closeModal();
+            setTimeout(() => {
+                showToast('✅ سفارش شما ثبت شد و در انتظار تایید مدیر است', 'success');
+                showSection('my-orders');
+            }, 1000);
+        }
+
+        // فیلتر غذاها
+        function filterFoods(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-gradient-to-r', 'from-yellow-400', 'to-red-500', 'text-white');
+                btn.classList.add('bg-white', 'text-red-700');
+            });
+            
+            const activeBtn = document.querySelector(`[onclick="filterFoods('${category}')"]`);
+            activeBtn.classList.add('active', 'bg-gradient-to-r', 'from-yellow-400', 'to-red-500', 'text-white');
+            activeBtn.classList.remove('bg-white', 'text-red-700');
+            
+            const foodCards = document.querySelectorAll('.food-card');
+            foodCards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // بارگذری پنل‌ها
+        function loadManagerPanel() {
+            if (currentManager) {
+                document.getElementById('manager-welcome').textContent = `خوش آمدید ${currentManager.username}`;
+            }
+            loadPendingOrders();
+            loadManagerSettings();
+        }
+
+        function loadSuperAdminPanel() {
+            document.getElementById('managers-count').textContent = managers.length;
+            loadSuperAdminSettings();
+            
+            const managersList = document.getElementById('managers-list');
+            managersList.innerHTML = managers.map(manager => `
+                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                    <span>${manager.username}</span>
+                    <span class="text-sm text-gray-600">${manager.createdAt}</span>
+                </div>
+            `).join('');
+        }
+
+        function loadManagerSettings() {
+            document.getElementById('bank-select').value = paymentSettings.bank;
+            document.getElementById('bank-card-number').value = paymentSettings.cardNumber;
+            document.getElementById('shaba-number').value = paymentSettings.shaba;
+        }
+
+        function loadSuperAdminSettings() {
+            document.getElementById('super-bank-select').value = paymentSettings.bank;
+            document.getElementById('super-bank-card-number').value = paymentSettings.cardNumber;
+            document.getElementById('super-shaba-number').value = paymentSettings.shaba;
+        }
+
+        function savePaymentSettings() {
+            paymentSettings.bank = document.getElementById('bank-select').value;
+            paymentSettings.cardNumber = document.getElementById('bank-card-number').value;
+            paymentSettings.shaba = document.getElementById('shaba-number').value;
+            localStorage.setItem('paymentSettings', JSON.stringify(paymentSettings));
+            showToast('✅ تنظیمات پرداخت ذخیره شد', 'success');
+        }
+
+        function saveSuperPaymentSettings() {
+            paymentSettings.bank = document.getElementById('super-bank-select').value;
+            paymentSettings.cardNumber = document.getElementById('super-bank-card-number').value;
+            paymentSettings.shaba = document.getElementById('super-shaba-number').value;
+            localStorage.setItem('paymentSettings', JSON.stringify(paymentSettings));
+            showToast('✅ تنظیمات پرداخت ذخیره شد', 'success');
+        }
+
+        function saveRestaurantLocation() {
+            restaurantLocation.address = document.getElementById('restaurant-address-input').value;
+            restaurantLocation.lat = document.getElementById('restaurant-lat').value;
+            restaurantLocation.lng = document.getElementById('restaurant-lng').value;
+            localStorage.setItem('restaurantLocation', JSON.stringify(restaurantLocation));
+            showToast('✅ موقعیت رستوران ذخیره شد', 'success');
+        }
+
+        function loadRestaurantLocation() {
+            document.getElementById('restaurant-address').textContent = restaurantLocation.address;
+            document.getElementById('contact-address').textContent = restaurantLocation.address;
+        }
+
+        function openInMaps() {
+            const url = `https://www.google.com/maps?q=${restaurantLocation.lat},${restaurantLocation.lng}`;
+            window.open(url, '_blank');
+        }
+
+        // توابع کمکی
+        function closeModal() {
+            const modal = document.querySelector('.fixed.inset-0');
+            if (modal) modal.remove();
+        }
+
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-green-600' : 
+                           type === 'error' ? 'bg-red-600' : 'bg-blue-600';
+            
+            toast.className = `fixed top-4 left-4 ${bgColor} text-white px-6 py-3 rounded-2xl shadow-2xl z-50`;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 4000);
+        }
+
+        // توابع خروج
+        function logoutManager() {
+            currentManager = null;
+            localStorage.removeItem('currentManager');
+            showSection('home');
+            showToast('✅ از پنل مدیر رستوران خارج شدید', 'success');
+        }
+
+        function logoutSuperAdmin() {
+            showSection('home');
+            showToast('✅ از پنل مدیر کل خارج شدید', 'success');
+        }
+
+        // بارگذاری سفارش‌ها
+        function loadMyOrders() {
+            const ordersList = document.getElementById('orders-list');
+            if (!ordersList) return;
+            
+            if (orders.length === 0) {
+                ordersList.innerHTML = `
+                    <div class="luxury-card rounded-3xl p-12 text-center">
+                        <i class="fas fa-clipboard-list text-6xl gold-text mb-6"></i>
+                        <h3 class="text-2xl font-bold text-red-800 mb-4">هنوز سفارشی ثبت نکرده‌اید</h3>
+                        <p class="text-gray-600 mb-6">برای ثبت اولین سفارش، به بخش منو مراجعه کنید</p>
+                        <button onclick="showSection('menu')" class="btn-gold px-8 py-3 rounded-full font-bold">
+                            <i class="fas fa-utensils ml-2"></i>
+                            مشاهده منو
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            ordersList.innerHTML = orders.map(order => `
+                <div class="luxury-card rounded-2xl p-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                        <div class="flex items-center space-x-4 mb-4 md:mb-0">
+                            <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-red-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-receipt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-red-800 text-lg">سفارش #${order.id}</h4>
+                                <p class="text-gray-600 text-sm">${order.createdAt}</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-bold mb-2">
+                                ${getStatusText(order.status)}
+                            </span>
+                            <span class="text-xl font-bold gold-text">${order.total.toLocaleString()} تومان</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-4">
+                        ${order.items.map(item => `
+                            <div class="flex justify-between items-center py-2">
+                                <span class="text-gray-700">${item.name} × ${item.quantity}</span>
+                                <span class="font-bold">${(item.price * item.quantity).toLocaleString()} تومان</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="mt-3 text-sm text-gray-600">
+                        <div>میز: ${order.tableNumber || 'تعیین نشده'}</div>
+                        <div>زمان دریافت: ${order.deliveryTime ? new Date(order.deliveryTime).toLocaleString('fa-IR') : 'تعیین نشده'}</div>
+                    </div>
+                    
+                    ${order.type === 'company' ? `
+                        <div class="mt-2 text-sm text-gray-600">
+                            شرکت: ${order.companyName} - مدیر: ${order.managerPhone}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'pending_company_approval': 'در انتظار تایید شرکت',
+                'pending_manager_approval': 'در انتظار تایید مدیر',
+                'approved': 'تایید شده',
+                'rejected': 'رد شده'
+            };
+            return statusMap[status] || status;
+        }
+
+        // توابع مدیریتی
+        function addFood() {
+            const name = document.getElementById('food-name').value;
+            const desc = document.getElementById('food-desc').value;
+            const price = document.getElementById('food-price').value;
+            const category = document.getElementById('food-category').value;
+            
+            if (!name || !desc || !price) {
+                showToast('❌ لطفا تمام فیلدها را پر کنید', 'error');
+                return;
+            }
+            
+            const newFood = {
+                id: foods.length + 1,
+                name: name,
+                description: desc,
+                price: parseInt(price),
+                category: category,
+                image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400"
+            };
+            
+            foods.push(newFood);
+            
+            // پاک کردن فرم
+            document.getElementById('food-name').value = '';
+            document.getElementById('food-desc').value = '';
+            document.getElementById('food-price').value = '';
+            
+            showToast('✅ غذا با موفقیت اضافه شد', 'success');
+            loadFoods();
+        }
+
+        function loadPendingOrders() {
+            const pendingOrders = document.getElementById('pending-orders');
+            const pending = orders.filter(order => order.status === 'pending_manager_approval');
+            
+            if (pending.length === 0) {
+                pendingOrders.innerHTML = `
+                    <div class="text-center py-8 text-gray-600">
+                        <i class="fas fa-clipboard-check text-4xl mb-4"></i>
+                        <p>هیچ سفارش در انتظاری وجود ندارد</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            pendingOrders.innerHTML = pending.map(order => `
+                <div class="bg-gradient-to-r from-yellow-50 to-red-50 rounded-2xl p-4 border-2 border-yellow-300">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="font-bold text-red-800">سفارش #${order.id}</span>
+                        <span class="text-sm text-gray-600">${order.createdAt}</span>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        ${order.items.map(item => `
+                            <div class="flex justify-between text-sm">
+                                <span>${item.name} (${item.quantity})</span>
+                                <span>${(item.price * item.quantity).toLocaleString()} تومان</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-bold text-lg gold-text">${order.total.toLocaleString()} تومان</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="updateOrderStatus(${order.id}, 'approved')" class="flex-1 bg-green-600 text-white py-2 rounded-xl font-bold hover:bg-green-700 transition">
+                            <i class="fas fa-check ml-2"></i>
+                            تایید
+                        </button>
+                        <button onclick="updateOrderStatus(${order.id}, 'rejected')" class="flex-1 bg-red-600 text-white py-2 rounded-xl font-bold hover:bg-red-700 transition">
+                            <i class="fas fa-times ml-2"></i>
+                            رد
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateOrderStatus(orderId, status) {
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                order.status = status;
+                localStorage.setItem('orders', JSON.stringify(orders));
+                loadPendingOrders();
+                showToast(`✅ سفارش ${status === 'approved' ? 'تایید' : 'رد'} شد`, 'success');
+            }
+        }
+
+        // مقداردهی اولیه
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFoods();
+            updateCart();
+            showSection('home');
+            
+            // اگر مدیر لاگین کرده، به پنل هدایت کن
+            if (currentManager) {
+                showSection('manager-panel');
+            } else if (superAdmin) {
+                showSection('super-admin-panel');
+            }
+        });
+    </script>
+</body>
+</html>
